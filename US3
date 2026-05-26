@@ -1,0 +1,409 @@
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+.eu-wrap,.eu-wrap *{margin:0;padding:0;box-sizing:border-box}
+.eu-wrap{--glass:rgba(255,255,255,0.06);--glass2:rgba(255,255,255,0.12);--border:rgba(255,255,255,0.1);--border2:rgba(255,255,255,0.2);--text:#f0f4ff;--muted:#94a3b8;--c1:#00f5d4;--c2:#ff6b9d;--c3:#a78bfa;--c4:#fbbf24;--c5:#22c55e;--shadow2:0 20px 60px rgba(0,0,0,0.5);font-family:'Plus Jakarta Sans',sans-serif;color:var(--text);position:relative;min-height:600px;background:radial-gradient(ellipse at 20% 20%,rgba(167,139,250,0.15) 0%,transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(0,245,212,0.1) 0%,transparent 50%),radial-gradient(ellipse at 50% 50%,rgba(255,107,157,0.08) 0%,transparent 60%),#0a0f1e;padding:20px;overflow:hidden;border-radius:24px}
+.eu-wrap::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,0.04) 1px,transparent 0);background-size:40px 40px;pointer-events:none;z-index:0;border-radius:inherit}
+.eu-welcome{position:absolute;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(10,15,30,0.95);backdrop-filter:blur(30px);border-radius:inherit;animation:wIn .6s ease-out}
+@keyframes wIn{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
+.eu-wb{text-align:center;max-width:420px;padding:20px}
+.eu-wi{font-size:80px;display:block;margin-bottom:20px;filter:drop-shadow(0 8px 24px rgba(0,245,212,0.4));animation:wb 2s ease-in-out infinite}
+@keyframes wb{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.eu-wb h2{font-family:'Syne',sans-serif;font-size:2rem;font-weight:900;color:#fff;letter-spacing:-1px;margin-bottom:8px}
+.eu-wb p{color:var(--muted);font-size:15px;margin-bottom:28px;line-height:1.6}
+.eu-ni{width:100%;padding:16px 22px;border-radius:16px;border:2px solid var(--border2);background:var(--glass);color:#fff;font-size:18px;font-weight:700;font-family:inherit;outline:none;transition:all .3s;text-align:center}
+.eu-ni::placeholder{color:var(--muted);font-weight:500}
+.eu-ni:focus{border-color:var(--c1);box-shadow:0 0 30px rgba(0,245,212,0.15)}
+.eu-nb{margin-top:18px;padding:16px 50px;border-radius:16px;border:none;background:linear-gradient(135deg,var(--c1),#00c4a0);color:#0a0f1e;font-weight:800;font-size:17px;cursor:pointer;font-family:inherit;box-shadow:0 8px 0 rgba(0,180,150,0.7),0 12px 30px rgba(0,245,212,0.3);transition:all .3s cubic-bezier(.34,1.56,.64,1);opacity:0.4;pointer-events:none}
+.eu-nb.ready{opacity:1;pointer-events:auto}
+.eu-nb.ready:hover{transform:translateY(-3px)}
+.eu-nb.ready:active{transform:translateY(4px);box-shadow:0 4px 0 rgba(0,180,150,0.7)}
+nav.eu-nav{position:relative;z-index:10;background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--border2);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;border-radius:20px;margin-bottom:20px;box-shadow:0 4px 24px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.15);flex-wrap:wrap;gap:8px}
+.eu-logo{font-family:'Syne',sans-serif;font-size:20px;font-weight:900;background:linear-gradient(90deg,var(--c1),var(--c3),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.eu-nt{display:flex;gap:6px;flex-wrap:wrap}
+.eu-tab{padding:7px 14px;border-radius:12px;border:1px solid var(--border);cursor:pointer;font-weight:700;font-size:12px;background:transparent;color:var(--muted);transition:all .3s;position:relative;overflow:hidden}
+.eu-tab::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--c1),var(--c3));opacity:0;transition:opacity .3s;border-radius:inherit}
+.eu-tab span{position:relative;z-index:1}
+.eu-tab.active{color:#fff;border-color:transparent;box-shadow:0 4px 20px rgba(0,245,212,0.3);transform:translateY(-2px)}
+.eu-tab.active::before{opacity:1}
+.eu-screen{display:none;position:relative;z-index:5;animation:sIn .4s cubic-bezier(.34,1.56,.64,1)}
+.eu-screen.active{display:block}
+@keyframes sIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.gc{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow2),inset 0 1px 0 rgba(255,255,255,0.1);overflow:hidden;position:relative}
+.gc::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent)}
+.eu-hero{text-align:center;padding:40px 20px 24px}
+.eu-hero-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(0,245,212,0.1);border:1px solid rgba(0,245,212,0.3);border-radius:30px;padding:6px 18px;font-size:12px;font-weight:700;text-transform:uppercase;margin-bottom:20px;color:var(--c1);letter-spacing:1px}
+.eu-hero h1{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:900;line-height:1.05;margin-bottom:14px;color:#fff;letter-spacing:-2px}
+.eu-hero h1 span{background:linear-gradient(90deg,var(--c1),var(--c3),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.eu-hero p{font-size:15px;color:var(--muted);max-width:420px;margin:0 auto 24px;line-height:1.7}
+.eu-sk{max-width:500px;margin:0 auto 24px;padding:0 10px}
+.eu-sr{margin-bottom:14px}.eu-sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.eu-sn{font-size:12px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:6px}
+.eu-sn i{font-style:normal;font-size:14px}
+.eu-sp{font-size:12px;font-weight:800;color:var(--c1)}
+.eu-sb{height:8px;background:rgba(255,255,255,0.08);border-radius:4px;overflow:hidden}
+.eu-sf{height:100%;border-radius:4px;transition:width 1s cubic-bezier(.34,1.56,.64,1)}
+.eu-sf.c1{background:linear-gradient(90deg,#00f5d4,#00c4a0)}.eu-sf.c2{background:linear-gradient(90deg,#a78bfa,#8b5cf6)}.eu-sf.c3{background:linear-gradient(90deg,#ff6b9d,#e11d48)}.eu-sf.c4{background:linear-gradient(90deg,#fbbf24,#f59e0b)}.eu-sf.c5{background:linear-gradient(90deg,#22c55e,#16a34a)}
+.eu-skt{text-align:center;font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;color:#fff;margin-bottom:16px}
+.eu-cta{display:inline-block;padding:14px 38px;border-radius:16px;background:linear-gradient(135deg,var(--c1),#00c4a0);color:#0a0f1e;font-weight:800;font-size:15px;cursor:pointer;border:none;transition:all .3s;box-shadow:0 8px 0 rgba(0,180,150,0.8),0 12px 30px rgba(0,245,212,0.35)}
+.eu-cta:hover{transform:translateY(-4px)}.eu-cta:active{transform:translateY(4px);box-shadow:0 4px 0 rgba(0,180,150,0.8)}
+.eu-fg{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:700px;margin:28px auto 0;padding:0 10px}
+@media(min-width:600px){.eu-fg{grid-template-columns:repeat(4,1fr)}}
+.eu-fc{border-radius:20px;padding:18px 14px;background:var(--glass);border:1px solid var(--border);transition:all .4s;box-shadow:0 4px 20px rgba(0,0,0,0.3);text-align:center;cursor:default}
+.eu-fc:hover{transform:translateY(-6px);border-color:var(--c1)}
+.eu-fi{font-size:30px;margin-bottom:8px;display:block}.eu-fc h3{font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px}.eu-fc p{font-size:11px;color:var(--muted);line-height:1.4}
+.eu-lh{text-align:center;padding:16px 0 20px}
+.eu-lh h2{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:900;color:#fff;letter-spacing:-1px}
+.eu-lh p{color:var(--muted);font-size:14px;margin-top:5px}
+.eu-lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;max-width:960px;margin:0 auto;padding:0 4px 10px}
+.eu-lc{border-radius:20px;padding:20px 16px;background:var(--glass);border:1px solid var(--border);cursor:pointer;transition:all .4s;box-shadow:var(--shadow2)}
+.eu-lc:hover{transform:translateY(-6px);border-color:rgba(255,255,255,0.3)}
+.eu-lb{display:inline-block;border-radius:20px;padding:3px 10px;font-size:10px;font-weight:800;margin-bottom:10px;letter-spacing:.5px}
+.eu-lc h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;margin-bottom:5px;color:#fff}
+.eu-ld{font-size:11px;color:var(--muted);margin-bottom:12px;line-height:1.4}
+.eu-lp{height:5px;background:rgba(255,255,255,0.08);border-radius:3px;margin-top:10px;overflow:hidden}
+.eu-lpf{height:100%;border-radius:3px;transition:width .8s}
+.eu-lc{width:100%}.eu-lct{font-size:10px;color:var(--muted);margin-top:6px;text-align:center}
+.eu-lbtn{padding:9px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.15);font-weight:800;font-size:12px;cursor:pointer;color:#fff;width:100%;background:rgba(255,255,255,0.08);transition:all .3s}
+.eu-lbtn:hover{background:rgba(255,255,255,0.15)}
+.eu-bb{display:inline-flex;align-items:center;gap:8px;background:var(--glass);border:1px solid var(--border);border-radius:12px;padding:9px 18px;cursor:pointer;color:var(--muted);font-weight:700;margin-bottom:18px;font-size:13px;transition:all .3s}
+.eu-bb:hover{background:var(--glass2);color:var(--c1);border-color:rgba(0,245,212,0.3);transform:translateX(-3px)}
+.eu-lr{border-radius:16px;padding:14px 18px;margin-bottom:10px;background:var(--glass);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;gap:14px;transition:all .3s;box-shadow:0 4px 15px rgba(0,0,0,0.2)}
+.eu-lr:hover{background:var(--glass2);border-color:rgba(0,245,212,0.3);transform:translateY(-3px)}
+.eu-lr.done{border-color:rgba(0,245,212,0.15)}
+.eu-lck{font-size:18px;flex-shrink:0}.eu-li{font-size:28px;flex-shrink:0}
+.eu-lif h4{font-weight:700;font-size:15px;color:var(--text)}.eu-lif p{color:var(--muted);font-size:12px;margin-top:2px}
+.eu-la{margin-left:auto;color:var(--muted);font-size:16px;transition:transform .3s;flex-shrink:0}
+.eu-lr:hover .eu-la{transform:translateX(4px);color:var(--c1)}
+.eu-ws{max-width:640px;margin:0 auto;position:relative}
+.eu-lt{text-align:center;margin-bottom:20px}
+.eu-bi{font-size:48px;margin-bottom:10px;display:block}
+.eu-lt h2{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:900;color:#fff;letter-spacing:-1px}
+.eu-wc{border-radius:16px;margin-bottom:10px;background:var(--glass);border:1px solid var(--border);overflow:hidden;transition:all .4s;box-shadow:var(--shadow2)}
+.eu-wc:hover{transform:translateY(-3px);border-color:rgba(0,245,212,0.4)}
+.eu-wi{padding:16px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.eu-we{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#fff}
+.eu-wes{color:var(--muted);font-size:13px;margin-top:2px}
+.eu-wbs{display:flex;gap:8px}
+.eu-sb{padding:7px 14px;border-radius:10px;border:1px solid var(--border);cursor:pointer;font-weight:700;font-size:12px;transition:all .3s}
+.eu-sb.pri{background:linear-gradient(135deg,var(--c1),#00c4a0);color:#0a0f1e;border-color:transparent;box-shadow:0 4px 0 rgba(0,180,150,0.7)}
+.eu-sb.rep{background:rgba(255,255,255,0.08);color:var(--muted)}.eu-sb.rep:hover{color:var(--text)}
+.eu-pp{padding:12px 20px;border-top:1px solid var(--border);background:rgba(0,0,0,0.2);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.eu-pt{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--c1)}.eu-ph{font-size:11px;color:var(--muted)}
+.eu-tb{border-radius:14px;padding:12px 16px;margin:14px 0;font-size:13px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.2);color:var(--c4);font-weight:500}
+.eu-db{width:100%;padding:14px;border-radius:14px;border:none;font-weight:800;font-size:15px;cursor:pointer;background:linear-gradient(135deg,var(--c1),#00c4a0);color:#0a0f1e;margin-top:8px;box-shadow:0 8px 0 rgba(0,180,150,0.7),0 12px 30px rgba(0,245,212,0.3);transition:all .3s}
+.eu-db:hover{transform:translateY(-3px)}.eu-db:active{transform:translateY(4px);box-shadow:0 4px 0 rgba(0,180,150,0.7)}
+.eu-db.done{background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 8px 0 rgba(22,163,74,0.7);cursor:default;opacity:0.7}
+.eu-qh{text-align:center;padding:40px 20px}
+.eu-qi{font-size:56px;margin-bottom:14px;display:block}
+.eu-qh h2{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:900;color:#fff;letter-spacing:-1px;margin-bottom:8px}
+.eu-qq{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.eu-qcn{font-size:12px;color:var(--muted);font-weight:600}
+.eu-qs{font-family:'Syne',sans-serif;font-weight:800;color:var(--c1);font-size:16px}
+.eu-qb{height:5px;background:rgba(255,255,255,0.1);border-radius:3px;margin-bottom:24px;overflow:hidden}
+.eu-qbf{height:100%;background:linear-gradient(90deg,var(--c1),var(--c3));border-radius:3px;transition:width .4s}
+.eu-qqn{text-align:center;font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:#fff;margin-bottom:24px}
+.eu-qp{text-align:center;font-size:13px;color:var(--c1);margin-bottom:20px;font-weight:600}
+.eu-qo{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:500px;margin:0 auto}
+@media(max-width:480px){.eu-qo{grid-template-columns:1fr}}
+.eu-qp{padding:14px 16px;border-radius:14px;border:1px solid var(--border);background:var(--glass);color:var(--text);font-weight:eu700;font-size:14px;cursor:pointer;transition:all .3s;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,0.2)}
+.eu-qp:hover{background:var(--glass2);border-color:rgba(0,245,212,0.3);transform:translateY(-2px)}
+.eu-qp.ok{background:rgba(0,245,212,0.2)!important;border-color:var(--c1)!important;color:var(--c1)!important;transform:scale(1.03)}
+.eu-qp.no{background:rgba(255,107,157,0.2)!important;border-color:var(--c2)!important;color:var(--c2)!important;transform:scale(0.97)}
+.eu-qp.dim{opacity:.4;pointer-events:none}
+.eu-qs{display:inline-block;padding:14px 22px;background:var(--glass);border:1px solid var(--border);border-radius:14px;text-align:center;margin:16px 0}
+.eu-qn{font-size:32px;font-weight:900;font-family:'Syne',sans-serif;color:var(--c1)}
+.eu-ql{font-size:12px;color:var(--muted);margin-top:2px}
+.eu-qa{display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.eu-tsh{text-align:center;padding:36px 20px}
+.eu-tb{font-size:110px;display:block;margin-bottom:14px;filter:drop-shadow(0 12px 40px rgba(251,191,36,0.5));animation:tf 3s ease-in-out infinite}
+@keyframes tf{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-20px) rotate(3deg)}}
+.eu-tsh h2{font-family:'Syne',sans-serif;font-size:2rem;font-weight:900;color:#fff;letter-spacing:-1px;margin-bottom:5px}
+.eu-tn{font-size:16px;color:var(--c4);font-weight:700;margin-bottom:24px}
+.eu-tss{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:380px;margin:0 auto 24px}
+.eu-ts{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:16px 10px}
+.eu-tsn{font-family:'Syne',sans-serif;font-size:26px;font-weight:900;color:var(--c1)}
+.eu-tsl{font-size:11px;color:var(--muted);margin-top:3px}
+.eu-tbw{max-width:380px;margin:0 auto 20px}
+.eu-tbl{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:5px;color:var(--text)}
+.eu-tbbr{height:12px;background:rgba(255,255,255,0.08);border-radius:6px;overflow:hidden}
+.eu-tbf{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--c4),#f59e0b,var(--c1));transition:width 1.5s}
+.eu-conf{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit;z-index:60}
+.eu-cf{position:absolute;width:10px;height:10px;top:-20px;animation:cf linear forwards}
+@keyframes cf{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(700px) rotate(720deg);opacity:0}}
+.eu-orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;animation:ef 8s ease-in-out infinite}
+.eu-orb1{width:300px;height:300px;background:rgba(167,139,250,0.12);top:-50px;right:-80px}
+.eu-orb2{width:250px;height:250px;background:rgba(0,245,212,0.08);bottom:100px;left:-60px;animation-delay:-3s}
+.eu-so{position:absolute;inset:0;background:rgba(0,245,212,0.08);display:flex;align-items:center;justify-content:center;z-index:50;animation:sp .9s ease-out forwards;pointer-events:none;border-radius:inherit}
+@keyframes sp{0%{opacity:0;transform:scale(.7)}25%{opacity:1;transform:scale(1.05)}50%{transform:scale(1)}100%{opacity:0;transform:scale(1.1)}}
+.eu-toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:linear-gradient(135deg,var(--c1),#00c4a0);color:#0a0f1e;padding:14px 28px;border-radius:14px;font-weight:800;font-size:14px;z-index:99999;opacity:0;transition:all .4s;box-shadow:0 8px 30px rgba(0,245,212,0.4);pointer-events:none;white-space:nowrap}
+.eu-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@keyframes ef{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.05)}}
+@keyframes shimmer{0%{opacity:.3}50%{opacity:.7}100%{opacity:.3}}
+
+/* SIM STYLES */
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;max-width:960px;margin:0 auto;padding:0 4px 16px}
+.sc{border-radius:20px;padding:20px 16px;background:var(--glass);border:1px solid var(--border);cursor:pointer;transition:all .4s;box-shadow:var(--shadow2);position:relative;overflow:hidden}
+.sc:hover{transform:translateY(-6px) scale(1.02);border-color:rgba(255,255,255,0.3)}
+.sc-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sc-e{font-size:32px}
+.sc-i h3{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:#fff}
+.sc-i p{font-size:10px;color:var(--muted);margin-top:2px}
+.sc-p{height:5px;background:rgba(255,255,255,0.08);border-radius:3px;margin-top:12px;overflow:hidden}
+.sc-pf{height:100%;border-radius:3px;transition:width .6s}
+.sc-c{font-size:10px;color:var(--muted);margin-top:5px;text-align:right}
+.sc-d{position:absolute;top:10px;right:10px;font-size:20px}
+.sc-play{width:100%;padding:16px;border-radius:14px;border:none;font-weight:800;font-size:15px;cursor:pointer;background:linear-gradient(135deg,var(--c1),#00c4a0);color:#0a0f1e;box-shadow:0 6px 0 rgba(0,180,150,0.7),0 10px 25px rgba(0,245,212,0.3);transition:all .3s;margin-top:14px}
+.sc-play:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,180,150,0.7)}
+.sc-body{max-width:640px;margin:0 auto}
+.sc-back{margin-bottom:14px}
+/* Spin */
+.spin-wrap{display:flex;flex-direction:column;align-items:center;padding:10px 0}
+.spin-wheel{width:280px;height:280px;border-radius:50%;position:relative;margin:0 auto;transition:transform 1s cubic-bezier(.34,1.56,.64,1);cursor:pointer;box-shadow:0 4px 30px rgba(0,0,0,0.3)}
+.spin-wheel:active{transform:scale(0.96)}
+.spin-c{position:absolute;width:50%;height:50%;left:50%;top:50%;transform-origin:0 0;clip-path:polygon(100% 50%,50% 0)}
+.spin-center{position:absolute;width:70px;height:70px;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:linear-gradient(135deg,#1a252f,#2c3e50);box-shadow:0 2px 15px rgba(0,0,0,0.3);z-index:5;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:18px;font-weight:900;color:var(--c1);letter-spacing:-1px}
+.spin-result{text-align:center;padding:20px;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.spin-word{font-family:'Syne',sans-serif;font-size:2rem;font-weight:900;color:#fff;margin-bottom:8px}
+.spin-es{font-size:18px;color:var(--muted);margin-bottom:4px}
+.spin-ph{font-size:16px;color:var(--c1);font-weight:700;margin-bottom:12px}
+.spin-hint{font-size:13px;color:var(--c4);background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.2);border-radius:10px;padding:8px 14px}
+.spin-btn{padding:12px 30px;border-radius:14px;border:none;font-weight:800;font-size:15px;cursor:pointer;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;box-shadow:0 6px 0 rgba(234,88,12,0.7);transition:all .3s;margin-top:8px}
+.spin-btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(234,88,12,0.7)}
+/* Memory */
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:400px;margin:0 auto}
+.mem-c{aspect-ratio:1;border-radius:14px;cursor:pointer;transition:transform .4s;transform-style:preserve-3d;position:relative;box-shadow:0 4px 15px rgba(0,0,0,0.2)}
+.mem-c.flip{transform:rotateY(180deg)}
+.mem-c.ok{border-color:rgba(0,245,212,0.4);box-shadow:0 0 20px rgba(0,245,212,0.2)}
+.mem-face,.mem-back{position:absolute;inset:0;border-radius:14px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden}
+.mem-face{background:linear-gradient(135deg,var(--c1),#00c4a0);font-family:'Syne',sans-serif;font-size:20px;font-weight:900;color:#0a0f1e}
+.mem-back{background:linear-gradient(135deg,var(--c3),var(--c2));font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:#fff}
+.mem-counter{text-align:center;font-size:14px;color:var(--c1);font-weight:800;margin-bottom:14px}
+/* Word Search */
+.ws-grid{display:inline-grid;gap:2px;font-family:'Syne',monospace;font-size:15px;font-weight:700;line-height:1;color:rgba(255,255,255,0.25);user-select:none;-webkit-user-select:none;max-width:fit-content;margin:0 auto}
+.ws-cell{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:4px;transition:all .3s}
+.ws-cell.hl{background:rgba(0,245,212,0.25);color:var(--c1);box-shadow:0 0 10px rgba(0,245,212,0.2)}
+.ws-found{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:16px;min-height:36px}
+.ws-found-tag{background:rgba(0,245,212,0.15);border:1px solid rgba(0,245,212,0.3);border-radius:10px;padding:6px 14px;font-size:12px;font-weight:700;color:var(--c1);animation:wsPop .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes wsPop{from{transform:scale(0)}to{transform:scale(1)}}
+.ws-hint{font-size:12px;color:var(--c4);text-align:center;margin-bottom:14px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.2);border-radius:10px;padding:8px 14px}
+.ws-words{text-align:center;font-size:13px;color:var(--muted);margin-bottom:10px;line-height:1.6}
+.ws-words b{color:var(--text);font-weight:700}
+/* Drag */
+.drag-zones{display:flex;gap:14px;justify-content:center;margin-bottom:20px;flex-wrap:wrap}
+.drag-zone{min-width:130px;min-height:120px;border:2px dashed rgba(255,255,255,0.2);border-radius:16px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:all .3s}
+.drag-zone.over{border-color:var(--c1);background:rgba(0,245,212,0.08);box-shadow:0 0 20px rgba(0,245,212,0.1)}
+.drag-zone-label{font-size:11px;font-weight:700;color:var(--c3);text-align:center;margin-bottom:6px}
+.drag-zone-items{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.drag-item{padding:8px 14px;border-radius:10px;background:var(--glass2);border:1px solid rgba(255,255,255,0.15);font-size:13px;font-weight:700;color:var(--text);cursor:grab;transition:all .2s;user-select:none;-webkit-user-select:none;touch-action:none}
+.drag-item:active{cursor:grabbing;transform:scale(1.05)}
+.drag-item.placed{opacity:0.4;pointer-events:none}
+.drag-counter{text-align:center;font-size:13px;color:var(--c1);font-weight:700;margin-bottom:14px}
+/* Fill Blank */
+.fb-q{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:18px 20px;margin-bottom:14px;text-align:center}
+.fb-sentence{font-size:16px;color:#fff;font-weight:600;line-height:1.6}
+.fb-blank{display:inline-block;min-width:90px;border-bottom:3px solid var(--c1);color:var(--c1);font-weight:800;margin:0 4px;text-align:center;transition:all .3s}
+.fb-blank.wrong{border-color:var(--c2);color:var(--c2);animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%,75%{transform:translateX(-6px)}}
+.fb-blank.ok{border-color:var(--c5);color:var(--c5)}
+.fb-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:500px;margin:0 auto}
+.fb-opt{padding:14px 16px;border-radius:14px;border:1px solid var(--border);background:var(--glass);color:var(--text);font-weight:700;font-size:14px;cursor:pointer;transition:all .3s;text-align:center}
+.fb-opt:hover{background:var(--glass2);border-color:rgba(0,245,212,0.3);transform:translateY(-2px)}
+.fb-opt.ok{background:rgba(0,245,212,0.2)!important;border-color:var(--c1)!important;color:var(--c1)!important}
+.fb-opt.no{background:rgba(255,107,157,0.2)!important;border-color:var(--c2)!important;color:var(--c2)!important}
+.fb-opt.dim{opacity:.35;pointer-events:none}
+.fb-counter{text-align:center;font-size:14px;color:var(--muted);font-weight:600;margin-bottom:12px}
+/* True/False */
+.tf-q{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:18px 20px;margin-bottom:16px;text-align:center}
+.tf-sentence{font-size:16px;color:#fff;font-weight:600;line-height:1.6;margin-bottom:16px}
+.tf-sentence b{color:var(--c4);border-bottom:3px solid var(--c4);padding:0 4px;cursor:default}
+.tf-btns{display:flex;gap:12px;justify-content:center}
+.tf-btn{padding:14px 36px;border-radius:14px;border:1px solid rgba(255,255,255,0.15);font-weight:800;font-size:15px;cursor:pointer;transition:all .3s;flex:1}
+.tf-btn.t{background:rgba(34,197,94,0.15);border-color:rgba(34,197,94,0.3);color:var(--c5)}
+.tf-btn.f{background:rgba(255,107,157,0.15);border-color:rgba(255,107,157,0.3);color:var(--c2)}
+.tf-btn:hover{transform:translateY(-2px)}
+.tf-btn:active{transform:translateY(3px)}
+.tf-result{text-align:center;padding:16px;min-height:60px;display:flex;align-items:center;justify-content:center}
+.tf-ok{font-size:48px;margin-bottom:8px;animation:tfPop .5s}
+@keyframes tfPop{from{transform:scale(0)}to{transform:scale(1)}}
+.tf-no{font-size:48px;margin-bottom:8px}
+.tf-msg{font-size:16px;font-weight:700}
+.tf-counter{text-align:center;font-size:14px;color:var(--muted);margin-bottom:16px}
+/* Speed Type */
+.st-area{max-width:500px;margin:0 auto}
+.st-display{background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:20px;text-align:center;min-height:80px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.st-word{font-family:'Syne',sans-serif;font-size:2rem;font-weight:900;color:#fff;letter-spacing:2px}
+.st-input{width:100%;padding:14px;border-radius:12px;border:2px solid var(--border);background:rgba(0,0,0,0.3);color:#fff;font-size:18px;font-family:'Syne',sans-serif;font-weight:800;text-align:center;outline:none;letter-spacing:2px}
+.st-input:focus{border-color:var(--c1);box-shadow:0 0 20px rgba(0,245,212,0.15)}
+.st-input.ok{border-color:var(--c5);box-shadow:0 0 20px rgba(34,197,94,0.2)}
+.st-input.wrong{border-color:var(--c2);animation:shake .4s}
+.st-timer{text-align:center;font-size:28px;font-family:'Syne,sans-serif;font-weight:900;margin-bottom:12px}
+.st-timer.warn{color:var(--c2)}
+.st-score{text-align:center;font-size:14px;color:var(--muted);margin-bottom:10px;font-weight:600}
+.st-hint{font-size:13px;color:var(--c4);text-align:center;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.2);border-radius:10px;padding:8px 14px;margin-bottom:12px}
+.st-btn{width:100%;padding:14px;border-radius:14px;border:none;font-weight:800;font-size:15px;cursor:pointer;background:linear-gradient(135deg,var(--c1),#00c4a0);color:#0a0f1e;box-shadow:0 8px 0 rgba(0,180,150,0.7);transition:all .3s;margin-top:4px}
+.st-btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,180,150,0.7)}
+/* Emotion Match */
+.em-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:400px;margin:0 auto}
+.em-card{border-radius:18px;padding:16px;background:var(--glass);border:1px solid var(--border);cursor:pointer;transition:all .3s;text-align:center}
+.em-card:hover{border-color:rgba(0,245,212,0.3);transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,245,212,0.1)}
+.em-card.ok{border-color:rgba(0,245,212,0.4);box-shadow:0 0 20px rgba(0,245,212,0.2)}
+.em-card.no{border-color:rgba(255,107,157,0.4);box-shadow:0 0 20px rgba(255,107,157,0.15)}
+.em-card.dim{opacity:.35;pointer-events:none}
+.em-face{font-size:48px;display:block;margin-bottom:6px}
+.em-label{font-size:14px;font-weight:700;color:var(--text)}
+.em-prompt{font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.4}
+.em-opt{padding:14px 16px;border-radius:14px;border:1px solid var(--border);background:var(--glass);color:var(--text);font-weight:700;font-size:14px;cursor:pointer;transition:all .3s;text-align:center;width:100%}
+.em-opt.ok{background:rgba(0,245,212,0.2)!important;border-color:var(--c1)!important;color:var(--c1)!important}
+.em-opt.no{background:rgba(255,107,157,0.2)!important;border-color:var(--c2)!important;color:var(--c2)!important}
+.em-opt.dim{opacity:.35;pointer-events:none}
+.em-counter{text-align:center;font-size:14px;color:var(--muted);font-weight:600;margin-bottom:14px}
+/* Sentence Order */
+.so-words{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px;min-height:50px}
+.so-w{padding:10px 18px;border-radius:12px;background:var(--glass2);border:1px solid rgba(255,255,255,0.15);font-size:14px;font-weight:700;color:var(--text);cursor:pointer;transition:all .3s;user-select:none;-webkit-user-select:none;touch-action:none}
+.so-w:active{transform:scale(0.93)}
+.so-w.placed{background:rgba(0,245,212,0.15);border-color:rgba(0,245,212,0.3);pointer-events:none}
+.so-w.next{animation:soNext 1s ease-in-out infinite}
+@keyframes soNext{0%,100%{box-shadow:0 4px 0 rgba(0,245,212,0.4)}50%{box-shadow:0 4px 0 rgba(0,245,212,0.4)}}
+.so-result{text-align:center;padding:14px;min-height:50px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.so-result .ok{font-size:48px;margin-bottom:4px;animation:tfPop .5s}
+.so-result .no{font-size:48px;margin-bottom:4px}
+.so-msg{font-size:15px;font-weight:700}
+.so-counter{text-align:center;font-size:14px;color:var(--muted);margin-bottom:14px}
+/* Idiom Match */
+.im-pairs{display:flex;flex-direction:column;gap:12px;max-width:500px;margin:0 auto}
+.im-row{display:flex;align-items:center;gap:10px}
+.im-left,.im-right{flex:1;padding:14px;border-radius:14px;background:var(--glass);border:1px solid var(--border);font-size:14px;font-weight:700;text-align:center;cursor:pointer;transition:all .3s;min-height:50px;display:flex;align-items:center;justify-content:center}
+.im-left:hover,.im-right:hover{border-color:rgba(0,245,212,0.3);background:var(--glass2)}
+.im-left.ok,.im-right.ok{border-color:rgba(0,245,212,0.4);background:rgba(0,245,212,0.1)}
+.im-left.no,.im-right.no{border-color:rgba(255,107,157,0.4);background:rgba(255,107,157,0.1)}
+.im-left.dim,.im-right.dim{opacity:.3;pointer-events:none}
+.im-arrow{font-size:20px;color:var(--muted);flex-shrink:0}
+.im-counter{text-align:center;font-size:14px;color:var(--muted);font-weight:600;margin-bottom:14px}
+/* Slang Quiz */
+.sl-prompt{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:18px;text-align:center;margin-bottom:16px}
+.sl-prompt b{color:var(--c4);font-size:15px}
+.sl-prompt span{color:var(--text);font-size:17px;display:block;margin-top:4px}
+.sl-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:500px;margin:0 auto}
+.sl-opt{padding:16px;border-radius:14px;border:1px solid var(--border);background:var(--glass);color:var(--text);font-weight:700;font-size:14px;cursor:pointer;transition:all .3s;text-align:center}
+.sl-opt:hover{background:var(--glass2);border-color:rgba(0,245,212,0.3);transform:translateY(-2px)}
+.sl-opt.ok{background:rgba(0,245,212,0.2)!important;border-color:var(--c1)!important;color:var(--c1)!important}
+.sl-opt.no{background:rgba(255,107,157,0.2)!important;border-color:var(--c2)!important;color:var(--c2)!important}
+.sl-opt.dim{opacity:.35;pointer-events:none}
+.sl-counter{text-align:center;font-size:14px;color:var(--c3);font-weight:700;margin-bottom:14px}
+.sl-score{display:inline-block;padding:10px 20px;background:var(--glass);border:1px solid var(--border);border-radius:12px;text-align:center;margin:0 auto 16px}
+.sl-score-n{font-family:'Syne',sans-serif;font-size:24px;font-weight:900;color:var(--c1)}
+.sl-score-l{font-size:11px;color:var(--muted;margin-top:2px}
+/* Connector */
+.cn-prompt{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:18px;text-align:center;margin-bottom:16px}
+.cn-sentence{font-size:16px;color:#fff;font-weight:600;line-height:1.6;margin-bottom:16px;min-height:50px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px}
+.cn-blank{display:inline-block;min-width:100px;border-bottom:3px solid var(--c1);color:var(--c1);font-weight:800;padding:0 4px;cursor:pointer;transition:all .3s;text-align:center}
+.cn-blank:hover{background:rgba(0,245,212,0.1)}
+.cn-blank.ok{border-color:var(--c5);background:rgba(34,197,94,0.1);color:var(--c5)}
+.cn-blank.no{border-color:var(--c2);animation:shake .4s}
+.cn-blank.dim{pointer-events:none;opacity:.5}
+.cn-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:500px;margin:0 auto}
+.cn-opt{padding:14px 16px;border-radius:14px;border:1px solid var(--border);background:var(--glass);color:var(--text);font-weight:700;font-size:14px;cursor:pointer;transition:all .3s;text-align:center}
+.cn-opt:hover{background:var(--glass2);border-color:rgba(0,245,212,0.3);transform:translateY(-2px)}
+.cn-opt.ok{background:rgba(0,245,212,0.2)!important;border-color:var(--c1)!important;color:var(--c1)!important}
+.cn-opt.no{background:rgba(255,107,157,0.2)!important;border-color:var(--c2)!important;color:var(--c2)!important}
+.cn-opt.dim{opacity:.35;pointer-events:none}
+.cn-counter{text-align:center;font-size:14px;color:var(--muted);font-weight:600;margin-bottom:14px}
+@media(max-width:500px){.em-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+
+<div class="eu-wrap">
+<div class="eu-orb eu-orb1"></div><div class="eu-orb eu-orb2"></div>
+<div class="eu-welcome" id="eu-welcome"><div class="eu-wb"><span class="eu-wi">🇺🇸</span><h2>¡Bienvenido a EnglishUp!</h2><p>Tu viaje para hablar inglés con confianza comienza ahora. ¿Cómo te llamas?</p><input class="eu-ni" id="eu-ni" type="text" placeholder="Escribe tu nombre..." maxlength="20" autocomplete="off"><br><button class="eu-nb" id="eu-nb" onclick="euStartApp()">🚀 Comenzar</button></div></div>
+<nav class="eu-nav"><div class="eu-logo">🇺🇸 EnglishUp</div><div class="eu-nt"><button class="eu-tab active" onclick="euShow('home',this)"><span>🏠 Inicio</span></button><button class="eu-tab" onclick="euShow('levels',this)"><span>📚 Niveles</span></button><button class="eu-tab" onclick="euShow('sims',this)"><span>🚗 Simular</span></button><button class="eu-tab" onclick="euShow('quiz',this)"><span>🧠 Quiz</span></button><button class="eu-tab" onclick="euShowTrophy()"><span>🏆 Copa</span></button></div></nav>
+<div id="eu-home" class="eu-screen active"><div class="gc" style="padding:10px 10px 28px"><div class="eu-hero"><div class="eu-hero-tag">✨ Tu viaje empieza aquí</div><h1 id="eu-ht">Habla Inglés<br><span>con confianza</span></h1><p id="eu-hd">Aprende con pronunciación real, simuladores y juegos.</p><button class="eu-cta" onclick="euShow('levels',document.querySelectorAll('.eu-tab')[1])">🚀 Comenzar ahora</button></div><div class="eu-skt">📊 Tu Competencia</div><div class="eu-sk" id="eu-sk-h"></div><div class="eu-fg"><div class="eu-fc" onclick="euShow('sims',document.querySelectorAll('.eu-tab')[2])"><span class="eu-fi">🚗</span><h3>Simuladores</h3><p>12 tipos únicos.</p></div><div class="eu-fc" onclick="euShow('quiz',document.querySelectorAll('.eu-tab')[3])"><span class="eu-fi">🎮</span><h3>Quiz</h3><p>Pon a prueba lo aprendido.</p></div><div class="eu-fc" onclick="euShow('levels',document.querySelectorAll('.eu-tab')[1])"><span class="eu-fi">📚</span><h3>12 Niveles</h3><p>De Starter a Fluent.</p></div><div class="eu-fc" onclick="euShowTrophy()"><span class="eu-fi">🏆</span><h3>Copa</h3><p>Gana completando todo.</p></div></div></div></div>
+<div id="eu-levels" class="eu-screen"><div class="gc" style="padding:24px"><div class="eu-lh"><h2>Elige tu nivel</h2><p>12 niveles con diferentes mecánicas de simulador</p></div><div class="eu-lg" id="eu-lg"></div></div></div>
+<div id="eu-ld" class="eu-screen"><div class="gc" style="padding:24px"><button class="eu-bb" onclick="euRenderLevels();euShow('levels',document.querySelectorAll('.eu-tab')[1])">← Volver a niveles</button><div class="eu-lh" style="padding:8px 0 16px"><div id="eu-db" class="eu-lb" style="margin:0 auto 8px;display:block;text-align:center;width:fit-content"></div><h2 id="eu-dt" style="font-size:1.6rem"></h2><p id="eu-ds" style="color:var(--muted);font-size:14px;margin-top:4px"></p></div><div id="eu-lrs"></div></div></div>
+<div id="eu-word" class="eu-screen"><div class="gc" style="padding:24px"><div class="eu-ws"><button class="eu-bb" id="eu-wb">← Volver al nivel</button><div class="eu-lt"><span class="eu-bi" id="eu-wi2"></span><h2 id="eu-wt"></h2></div><div id="eu-wcs"></div><div class="eu-tb" id="eu-tip"></div><button class="eu-db" id="eu-done">✅ Marcar como completado</button></div></div></div>
+<div id="eu-sims" class="eu-screen"><div class="gc" style="padding:24px"><div class="lu-h"><h2>Simuladores Interactivos</h2><p>12 tipos diferentes de juego — ya no solo toca y descubre</p></div><div class="sg" id="eu-sg"></div></div></div>
+<div id="eu-sp" class="eu-screen"><div class="gc" style="padding:20px"><div class="sc-body"><button class="eu-bb" id="eu-sp-b">← Volver a simuladores</button><div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap"><span id="eu-sp-i" style="font-size:28px"></span><div><h3 id="eu-sp-t" style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:#fff"></h3><p id="eu-sp-d" style="font-size:12px;color:var(--muted)"></p></div></div><div id="eu-sc" style="max-width:700px"></div><div class="eu-shud"><div class="eu-shud-badge">🔍 ENCONTRADAS: <span id="eu-sf">0</span>/<span id="eu-st">0</span></div><div class="eu-shud-total" id="eu-snt">NOV. TOTAL: 0</div><div class="sc-hint" id="eu-sh">👆 Interactúa con la escena</div></div></div></div></div>
+<div id="eu-quiz" class="eu-screen"><div class="gc" style="padding:28px 20px"><div id="eu-qc"><div class="eu-qh"><span class="eu-qcn"></span><span class="eu-qs"></span></div></div></div></div>
+<div id="eu-trophy" class="eu-screen"><div class="gc" style="padding:28px 20px"><div id="eu-tc"></div></div></div>
+</div>
+<div class="eu-toast" id="eu-toast"></div>
+
+<script>
+var EU_LEVELS=[
+{id:1,name:"Starter",emoji:"🌱",color:"#00f5d4",desc:"Primeras palabras",lessons:[{title:"Saludos",icon:"👋",words:[{en:"Hello",es:"Hola",ph:"HEH·loh"},{en:"Goodbye",es:"Adiós",ph:"good·BAI"},{en:"Good morning",es:"Buenos días",ph:"gud MOR·ning"},{en:"Good night",es:"Buenas noches",ph:"gud NAIT"}],tip:"💡 Practica saludos cada día."},{title:"Números",icon:"🔢",words:[{en:"One",es:"Uno",ph:"WAN"},{en:"Two",es:"Dos",ph:"TOO"},{en:"Three",es:"Tres",ph:"ZREE"},{en:"Ten",es:"Diez",ph:"TEN"}],tip:"💡 Cuenta objetos en inglés."},{title:"Días",icon:"📅",words:[{en:"Monday",es:"Lunes",ph:"MON·day"},{en:"Friday",es:"Viernes",ph:"FRAI·day"},{en:"Saturday",es:"Sábado",ph:"SA·ter·day"},{en:"Sunday",es:"Domingo",ph:"SUN·day"}],tip:"💡 Di qué día es cada mañana."}]},
+{id:2,name:"Basic",emoji:"📚",color:"#a78bfa",desc:"Frases del día a día",lessons:[{title:"Presentaciones",icon:"🤝",words:[{en:"My name is...",es:"Mi nombre es...",ph:"mai NEIM iz"},{en:"I am from...",es:"Soy de...",ph:"ai am FROM"},{en:"Nice to meet you",es:"Mucho gusto",ph:"NAIS tu MIT yu"},{en:"How are you?",es:"¿Cómo estás?",ph:"hau AR yu"}],tip:"💡 Preséntate imaginando conocer a alguien."},{title:"Familia",icon:"👪",words:[{en:"Mother",es:"Madre",ph:"MUH·ther"},{en:"Father",es:"Padre",ph:"FAH·ther"},{en:"Brother",es:"Hermano",ph:"BRUH·ther"},{en:"Sister",es:"Hermana",ph:"SIS·ter"}],tip:"💡 Dibuja tu árbol familiar."},{title:"Comida",icon:"🍔",words:[{en:"Water",es:"Agua",ph:"WA·ter"},{en:"Bread",es:"Pan",ph:"BRED"},{en:"Milk",es:"Leche",ph:"MILK"},{en:"Chicken",es:"Pollo",ph:"CHIK·en"}],tip:"💡 Nombra lo que comes."}]},
+{id:3,name:"Elementary",emoji:"⭐",color:"#ff6b9d",desc:"Conversaciones básicas",lessons:[{title:"Colores",icon:"🎨",words:[{en:"Red",es:"Rojo",ph:"RED"},{en:"Blue",es:"Azul",ph:"BLOO"},{en:"Green",es:"Verde",ph:"GREEN"},{en:"Yellow",es:"Amarillo",ph:"YEL·oh"}],tip:"💡 Nombra los colores."},{title:"Ropa",icon:"👕",words:[{en:"Shirt",es:"Camisa",ph:"SHURT"},{en:"Pants",es:"Pantalones",ph:"PANTS"},{en:"Dress",es:"Vestido",ph:"DRES"},{en:"Shoes",es:"Zapatos",ph:"SHOOZ"}],tip:"💡 Nombra cada prenda."},{title:"La Casa",icon:"🏠",words:[{en:"House",es:"Casa",ph:"HAUS"},{en:"Kitchen",es:"Cocina",ph:"KICH·en"},{en:"Bedroom",es:"Dormitorio",ph:"BED·room"},{en:"Door",es:"Puerta",ph:"DOR"}],tip:"💡 Nombra cada pieza."}]},
+{id:4,name:"Pre-Intermediate",emoji:"🚀",color:"#fbbf24",desc:"Vocabulario ampliado",lessons:[{title:"Animales",icon:"🐾",words:[{en:"Dog",es:"Perro",ph:"DOG"},{en:"Cat",es:"Gato",ph:"KAT"},{en:"Bird",es:"Pájaro",ph:"BERD"},{en:"Fish",es:"Pez",ph:"FISH"}],tip:"💡 Asocia cada animal."},{title:"Profesiones",icon:"💼",words:[{en:"Doctor",es:"Doctor/a",ph:"DOK·ter"},{en:"Teacher",es:"Profesor/a",ph:"TEE·cher"},{en:"Student",es:"Estudiante",ph:"STOO·dent"},{en:"Engineer",es:"Ingeniero/a",ph:"en·juh·NEER"}],tip:"💡 Di qué hacen tus familiares."},{title:"Clima",icon:"☀️",words:[{en:"Sunny",es:"Soleado",ph:"SUN·ee"},{en:"Rainy",es:"Lluvioso",ph:"RAY·nee"},{en:"Cold",es:"Frío",ph:"KOLD"},{en:"Hot",es:"Caliente",ph:"HOT"}],tip:"💡 Describe el clima diario."}]},
+{id:5,name:"Intermediate",emoji:"🔥",color:"#22c55e",desc:"Verbos y pasados",lessons:[{title:"Verbos de Movimiento",icon:"🏃",words:[{en:"Go",es:"Ir",ph:"GOH"},{en:"Come",es:"Venir",ph:"KUM"},{en:"Walk",es:"Caminar",ph:"WAWK"},{en:"Run",es:"Correr",ph:"RUN"}],tip:"💡 Actúa cada verbo."},{title:"Hobbies",icon:"🎸",words:[{en:"Read",es:"Leer",ph:"REED"},{en:"Cook",es:"Cocinar",ph:"KUK"},{en:"Dance",es:"Bailar",ph:"DANS"},{en:"Draw",es:"Dibujar",ph:"DRAH"}],tip:"💡 Di 'I like to...' con cada hobby."},{title:"Pasado Simple",icon:"📖",words:[{en:"Went",es:"Fui",ph:"WENT"},{en:"Saw",es:"Vi",ph:"SAH"},{en:"Ate",es:"Comí",ph:"EIT"},{en:"Bought",es:"Compré",ph:"BAWT"}],tip:"💡 Escribe 3 oraciones en pasado."}]},
+{id:6,name:"Upper-Intermediate",emoji:"✈️",color:"#f97316",desc:"Situaciones de viaje",lessons:[{title:"Viajes",icon:"🛫",words:[{en:"Airport",es:"Aeropuerto",ph:"AIR·port"},{en:"Ticket",es:"Boleto",ph:"TIK·et"},{en:"Hotel",es:"Hotel",ph:"ho·TEL"},{en:"Passport",es:"Pasaporte",ph:"PAS·port"}],tip:"💡 Simula pedir un boleto."},{title:"Restaurante",icon:"🍽️",words:[{en:"Menu",es:"Menú",ph:"men·YOO"},{en:"Order",es:"Pedir",ph:"OR·der"},{en:"Bill",es:"La cuenta",ph:"BIL"},{en:"Waiter",es:"Mesero/a",ph:"WEI·ter"}],tip:"💡 Practica ordenar comida."},{title:"Salud",icon:"🏥",words:[{en:"Headache",es:"Dolor de cabeza",ph:"HED·ek"},{en:"Stomach",es:"Estómago",ph:"STUM·ak"},{en:"Medicine",es:"Medicina",ph:"MED·i·sin"},{en:"Fever",es:"Fiebre",ph:"FEE·ver"}],tip:"💡 Describe síntomas en inglés."}]},
+{id:7,name:"Advanced I",emoji:"🏢",color:"#06b6d4",desc:"Trabajo y tecnología",lessons:[{title:"Oficina",icon:"💼",words:[{en:"Meeting",es:"Reunión",ph:"MEE·ting"},{en:"Deadline",es:"Fecha límite",ph:"DED·lain"},{en:"Salary",es:"Salario",ph:"SA·luh·ree"},{en:"Boss",es:"Jefe/a",ph:"BOS"}],tip:"💡 Describe tu día laboral."},{title:"Tecnología",icon:"💻",words:[{en:"Computer",es:"Computadora",ph:"kom·PYOO·ter"},{en:"Internet",es:"Internet",ph:"IN·ter·net"},{en:"Password",es:"Contraseña",ph:"PAS·werd"},{en:"Download",es:"Descargar",ph:"DOWN·lohld"}],tip:"💡 Nombra cada app en inglés."},{title:"Educación",icon:"🎓",words:[{en:"University",es:"Universidad",ph:"yoo·ni·VER·si·tee"},{en:"Exam",es:"Examen",ph:"ig·ZAM"},{en:"Homework",es:"Tarea",ph:"HOHM·wurk"},{en:"Grade",es:"Calificación",ph:"GREID"}],tip:"💡 Escribe tu experiencia escolar."}]},
+{id:8,name:"Advanced II",emoji:"💜",color:"#e879f9",desc:"Emociones y relaciones",lessons:[{title:"Emociones",icon:"😤",words:[{en:"Frustrated",es:"Frustrado/a",ph:"FRUS·tray·tid"},{en:"Overwhelmed",es:"Abrumado/a",ph:"oh·ver·WELMD"},{en:"Grateful",es:"Agradecido/a",ph:"GRAY·tih·ful"},{en:"Anxious",es:"Ansioso/a",ph:"ANK·shus"}],tip:"💡 Lleva un diario emocional."},{title:"Relaciones",icon:"💑",words:[{en:"Trust",es:"Confiar",ph:"TRUST"},{en:"Respect",es:"Respetar",ph:"ri·SPEKT"},{en:"Argue",es:"Discutir",ph:"AR·gyoo"},{en:"Apologize",es:"Disculparse",ph:"uh·POL·uh·jize"}],tip:"💡 Escribe una carta pidiendo disculpas."},{title:"Medios",icon:"📰",words:[{en:"News",es:"Noticias",ph:"NYOOZ"},{en:"Article",es:"Artículo",ph:"AR·ti·kul"},{en:"Headline",es:"Titular",ph:"HED·lain"},{en:"Journalist",es:"Periodista",ph:"JUR·nuh·list"}],tip:"💡 Lee un titular diario en inglés."}]},
+{id:9,name:"Expert I",emoji:"📊",color:"#ef4444",desc:"Negocios y sociedad",lessons:[{title:"Negocios",icon:"📈",words:[{en:"Investment",es:"Inversión",ph:"in·VEST·ment"},{en:"Profit",es:"Ganancia",ph:"PROF·it"},{en:"Contract",es:"Contrato",ph:"KON·trakt"},{en:"Negotiate",es:"Negociar",ph:"ni·GOH·shee·ate"}],tip:"💡 Practica frases de negociación."},{title:"Medio Ambiente",icon:"🌿",words:[{en:"Pollution",es:"Contaminación",ph:"puh·LOO·shun"},{en:"Renewable",es:"Renovable",ph:"ri·NOO·uh·bul"},{en:"Ecosystem",es:"Ecosistema",ph:"EE·ko·sis·tem"},{en:"Climate",es:"Clima",ph:"KLAI·met"}],tip:"💡 Explica por qué importa el medio ambiente."},{title:"Sociedad",icon:"⚖️",words:[{en:"Democracy",es:"Democracia",ph:"di·MOK·ruh·see"},{en:"Equality",es:"Igualdad",ph:"ee·KWOL·i·tee"},{en:"Justice",es:"Justicia",ph:"JUS·tis"},{en:"Freedom",es:"Libertad",ph:"FREE·dum"}],tip:"💡 Escribe tu opinión sobre un tema social."}]},
+{id:10,name:"Expert II",emoji:"💡",color:"#eab308",desc:"Expresiones idiomáticas",lessons:[{title:"Idiomas de Éxito",icon:"💬",words:[{en:"Break a leg",es:"¡Mucha suerte!",ph:"BREIK uh LEG"},{en:"Piece of cake",es:"Pan comido",ph:"PEES ov KEIK"},{en:"Hit the nail",es:"Dar en el clavo",ph:"HIT thuh NAIL"},{en:"Under the weather",es:"No sentirse bien",ph:"UN·der WEH·ther"}],tip:"💡 Usa un idioma diferente cada día."},{title:"Idiomas Cotidianos",icon:"🔗",words:[{en:"Burn bridges",es:"Quemar puentes",ph:"BERN BRIJ·iz"},{en:"Call it a day",es:"Dejarlo por hoy",ph:"KOL it uh DEI"},{en:"Keep in touch",es:"Mantener contacto",ph:"KEEP in TUCH"},{en:"On the other hand",es:"Por otro lado",ph:"ON thuh UH·ther HAND"}],tip:"💡 Escribe un párrafo con 3 idiomas."},{title:"Frases Hechas",icon:"🌙",words:[{en:"Once in a blue moon",es:"Casi nunca",ph:"WUNS in uh BLOO MOON"},{en:"The last straw",es:"La gota final",ph:"thuh LAST STRAH"},{en:"Cost an arm and a leg",es:"Costar un ojo",ph:"KOST an ARM"},{en:"Spill the beans",es:"Echar el secreto",ph:"SPIL thuh BEENZ"}],tip:"💡 Crea una historia con estas frases."}]},
+{id:11,name:"Native-Ready",emoji:"🎯",color:"#ec4899",desc:"Slang y phrasal verbs",lessons:[{title:"Slang Americano",icon:"🇺🇸",words:[{en:"Awesome",es:"Genial",ph:"AW·sum"},{en:"Chill",es:"Relajarse",ph:"CHIL"},{en:"Dough",es:"Dinero",ph:"DOH"},{en:"Hang out",es:"Pasar el rato",ph:"HANG AUT"}],tip:"💡 Mira una serie y anota el slang."},{title:"Phrasal Verbs",icon:"🔧",words:[{en:"Give up",es:"Rendirse",ph:"GIV UP"},{en:"Look forward to",es:"Esperar con ansias",ph:"LUK FOR·wurd TOO"},{en:"Take off",es:"Despegar",ph:"TEIK OFF"},{en:"Figure out",es:"Descubrir",ph:"FIG·yer AUT"}],tip:"💡 Los phrasal verbs cambian con la preposición."},{title:"Contracciones",icon:"🗣️",words:[{en:"Gonna",es:"Voy a",ph:"GON·uh"},{en:"Wanna",es:"Quiero",ph:"WON·uh"},{en:"Kinda",es:"Más o menos",ph:"KIN·duh"},{en:"Dunno",es:"No sé",ph:"DUN·oh"}],tip:"💡 Solo se usan en habla informal."}]},
+{id:12,name:"Fluent",emoji:"👑",color:"#14b8a6",desc:"Conectores y discurso",lessons:[{title:"Conectores",icon:"🎙️",words:[{en:"Furthermore",es:"Además",ph:"FER·ther·mor"},{en:"Nevertheless",es:"Sin embargo",ph:"nev·er·thuh·LES"},{en:"Consequently",es:"Por lo tanto",ph:"KON·si·kwen·tlee"},{en:"Ultimately",es:"Al final",ph:"UL·ti·muht·lee"}],tip:"💡 Escribe un ensayo con los 4 conectores."},{title:"Discurso Formal",icon:"🎤",words:[{en:"Ladies and gentlemen",es:"Damas y caballeros",ph:"LEI·deez and JEN·tuhl·men"},{en:"I would like to address",es:"Me gustaría abordar",ph:"ai wud LAIK tu uh·DRES"},{en:"In conclusion",es:"En conclusión",ph:"in kun·KLOO·zhun"},{en:"Moving on",es:"Pasando a otro tema",ph:"MOO·ving ON"}],tip:"💡 Grábate un mini discurso."},{title:"Conversación Fluida",icon:"🗣️",words:[{en:"To be honest",es:"Para ser honesto",ph:"tu BI ON·est"},{en:"As far as I know",es:"Que yo sepa",ph:"az FAR az AI NOH"},{en:"If you ask me",es:"Si me lo preguntas",ph:"if YOO ASK mee"},{en:"The way I see it",es:"A mi modo de ver",ph:"thuh WEI ai SEE it"}],tip:"💡 Practica estas frases en cada conversación."}]}
+];
+
+var EU_SIMS=[
+{id:1,lid:1,type:"spin",name:"Rueda de Palabras",emoji:"🎡",color:"#00f5d4",desc:"Gira la rueda para descubrir palabras al azar"},
+{id:2,lid:2,type:"memory",name:"Memoria de Familia",emoji:"🧠",color:"#a78bfa",desc:"Encuentra las parejas de memoria"},
+{id:3,lid:3,type:"search",name:"Busca Palabras",emoji:"🔍",color:"#ff6b9d",desc:"Encuentra palabras ocultas en la sopa de letras"},
+{id:4,lid:4,type:"drag",name:"Clasifica Objetos",emoji:"📂",color:"#fbbf24",desc:"Arrastra cada objeto en su categoría"},
+{id:5,lid:5,type:"fill",name:"Completa la Frase",emoji:"✏️",color:"#22c55e",desc:"Elige la palabra correcta para cada hueco"},
+{id:6,lid:6,type:"tf",name:"Verdadero o Falso",emoji:"✅❌",color:"#f97316",desc:"¿Es verdadero o falso? Decide rápido"},
+{id:7,lid:7,type:"speed",name:"Escribe la Palabra",emoji:"⌨️",color:"#06b6d4",desc:"Escribe la palabra antes que se acabe el tiempo"},
+{id:8,lid:8,type:"emotion",name:"Adivina la Emoción",emoji:"😤",color:"#e879f9",desc:"Observa y elige la emoción correcta"},
+{id:9,lid:9,type:"order",name:"Ordena la Oración",emoji:"🧩",color:"#ef4444",desc:"Toca las palabras en el orden correcto"},
+{id:10,lid:10,type:"idiom",name:"Conecta Idiomas",emoji:"💬",color:"#eab308",desc:"Conecta cada idiom con su significado"},
+{id:11,lid:11,type:"slang",name:"Slang Rápido",emoji:"😎",color:"#ec4899",desc:"Elige la traducción correcta del slang"},
+{id:12,lid:12,type:"connector",name:"Elige el Conector",emoji:"🔗",color:"#14b8a6",desc:"Elige el conector correcto para cada hueco"}
+];
+
+var euCL,euLL,euUN="",euCS=null,euQuizState={questions:[],current:0,score:0,answered:false},euQB=0;
+function GD(){try{return JSON.parse(localStorage.getItem('eu_data'))||{};}catch(e){return{}}}
+function SD(d){try{localStorage.setItem('eu_data',JSON.stringify(d));}catch(e){}}
+function GP(){return GD().progress||{};}
+function SP(k){var d=GD();if(!d.progress)d.progress={};d.progress[k]=true;SD(d);}
+function GI(l,i){return GP()[l+'-'+i]===true;}
+function GLP(l,t){var p=GP(),c=0;for(var i=0;i<t;i++){if(p[l+'-'+i])c++;}return c;}
+function GTP(){var p=GP(),c=0,t=0;for(var i=0;i<euCL.length;i++){for(var j=0;j<euCL[i].lessons.length;j++){t++;if(p[euCL[i].id+'-'+j])c++;}}return{done:c,total:t};}
+function SQB(s){var d=GD();if(s>(d.quizBest||0)){d.quizBest=s;SD(d);}return d.quizBest||0;}
+function GSF(s){var d=GD();return(d.sims||{})[s]||[];}
+function SSF(s,a){var d=GD();if(!d.sims)d.sims={};d.sims[s]=a;SD(d);}
+function GSW(){var d=GD(),t=0;if(d.sims)for(var k in d.sims)t+=d.sims[k].length;return t;}
+function euToast(m){var t=document.getElementById('eu-toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2500);}
+function euSS(c,el){if(!c)return;var s=euGS();var h='';for(var i=0;i<s.length;i++){h+='<div class="eu-sr"><div class="eu-sh"><span class="eu-sn"><i>'+s[i].icon+'</i> '+s[i].name+'</span><span class="eu-sp">'+s[i].pct+'%</span></div><div class="eu-sb"><div class="eu-sf '+s[i].cls+'" style="width:0%"></div></div></div>';}c.innerHTML=h;setTimeout(function(){var f=c.querySelectorAll('.eu-sf');for(var j=0;j<f.length;j++)f[j].style.width=s[j].pct+'%';},100);}
+function euUH(){if(euUN){document.getElementById('eu-ht').innerHTML='¡Hola, '+euUN+'!<br><span>Habla Inglés con confianza</span>';document.getElementById('eu-hd').textContent='Sigue tu progreso a través de 12 niveles, simuladores y gana la copa.';}euSS('eu-sk-h');}
+function euShow(id,btn){var s=document.querySelectorAll('.eu-screen');for(var i=0;i<s.length;i++)s[i].classList.remove('active');var el=document.getElementById('eu-'+id);if(el){el.classList.add('active');el.style.animation='none';el.offsetHeight;el.style.animation='';}var t=document.querySelectorAll('.eu-tab');for(var j=0;j<t.length;j++)t[j].classList.remove('active');if(btn)btn.classList.add('active');if(id==='home')euUH();if(id==='levels')euRL();if(id==='sims')euRS();if(id==='quiz')euQI();}
+function euRL(){var g=document.getElementById('eu-lg');g.innerHTML='';for(var i=0;i<EU_LEVELS.length;i++){var l=EU_LEVELS[i];var c=GLP(l.id,l.lessons.length);var p=Math.round((c/l.lessons.length)*100);var d=document.createElement('div');d.className='eu-lc';d.innerHTML='<div class="eu-lb" style="background:'+l.color+'20;color:'+l.color+';border:1px solid '+l.color+'40">'+l.emoji+' Nivel '+l.id+'</div><h3>'+l.name+'</h3><p class="eu-ld">'+l.desc+'</p><button class="eu-lbtn" style="background:linear-gradient(135deg,'+l.color+'30,'+l.color+'15);border-color:'+l.color+'40;color:'+l.color+'">Ver lecciones →</button><div class="eu-lp"><div class="eu-lpf" style="width:'+p+'%;background:'+l.color+'"></div></div><div class="eu-lct">'+c+'/'+l.lessons.length+' completadas</div></div>';(function(lv){d.onclick=function(){euCL=lv;euRD();euShow('ld');};})(l,d);g.appendChild(d);}}
+function euRD(){var l=euCL;document.getElementById('eu-db').style.cssText='background:'+l.color+'20;color:'+l.color+';border:1px solid '+l.color+'40;margin:0 auto 8px;display:block;text-align:center;width:fit-content;padding:3px 14px;border-radius:20px;font-size:11px;font-weight:800';document.getElementById('eu-db').textContent=l.emoji+' Nivel '+l.id;document.getElementById('eu-dt').textContent=l.name;document.getElementById('eu-ds').textContent=l.desc;var r=document.getElementById('eu-lrs');r.innerHTML='';for(var i=0;i<l.lessons.length;i++){var les=l.lessons[i];var done=GI(l.id,i);var d=document.createElement('div');d.className='eu-lr'+(done?' done':'');d.innerHTML=(done?'<span class="eu-lck">✅</span>':'')+'<div class="eu-li">'+les.icon+'</div><div class="eu-lif"><h4>'+les.title+'</h4><p>'+les.words.length+' palabras'+(done?' • Completada':'')+'</p></div><div class="eu-la">→</div>';(function(ls){d.onclick=function(){euCLL=ls;euRWL(ls);euShow('w');};})(les);r.appendChild(d);}}
+function euRWL(les){document.getElementById('eu-wi2').textContent=les.icon;document.getElementById('eu-wt').textContent=les.title;document.getElementById('eu-tip').textContent=les.tip;var c=document.getElementById('eu-wcs');c.innerHTML='';for(var i=0;i<les.words.length;i++){var w=les.words[i];var cd=document.createElement('div');cd.className='eu-wc';var se=w.en.replace(/'/g,"\\'");cd.innerHTML='<div class="eu-wi"><div><div class="eu-we">'+w.en+'</div><div class="eu-wes">'+w.es+'</div></div><div class="eu-wbs"><button class="eu-sb pri" onclick="euSP(\''+se+'\')">🔊</button><button class="eu-sb rep" onclick="euSP(\''+se+'\')">🔁</button></div></div><div class="eu-pp"><div class="eu-pt">/'+w.ph+'/</div><div class="eu-ph">'+w.hint+'</div></div></div>';c.appendChild(cd);}var db=document.getElementById('eu-done');var li=euCL.id+'-'+euCL.lessons.indexOf(les);if(GI(li)){db.textContent='✅ Completada';db.className='eu-db eu-done';db.onclick=null;db.style.cursor='default';}else{db.textContent='✅ Marcar como completado';db.className='eu-db';db.style.cursor='pointer';db.onclick=euMC;}}
+
+function euMC(){if(!euCL||!euCLL)return;var idx=euCL.lessons.indexOf(euCLL);if(idx===-1)return;if(GI(euCL.id,idx)){euToast('Ya completada');return;}if(SP(euCL.id,idx)){euSP(euCL.id+'-'+idx);euSS(euCL.id+'-'+idx,euGSF(euCL.id));euShowSuccess(document.querySelector('.eu-ws'));euToast('¡Lección completada!');var db=document.getElementById('eu-done');db.textContent='✅ Completada';db.className='eu-db eu-done';db.onclick=null;db.style.cursor='default';var t=GTP();if(t.done===t.total){setTimeout(function(){euST();},2200);}else{setTimeout(function(){euRD();euShow('ld');},1800);}}
+
+function euSP(t){if(!('speechSynthesis' in window)){euToast('Sin audio');return;}var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=0.9;speechSynthesis.cancel();speechSynthesis.speak(u);}
+
+function euGSF(sid){var d=GD(),all=[];for(var i=0;i<EU_LEVELS.length;i++){for(var j=0;j<EU_LEVELS[i].lessons.length;j++){for(var k=0;k<EU_LEVELS[i].lessons[j].words.length;k++)all.push(EU_LEVELS[i].lessons[j].words[k]);}}
+  return all;}
+
+function euGQ(){var all=[];for(var i=0;i<EU_LEVELS.length;i++)for(var j=0;j<EU_LEVELS[i].lessons.length;j++)for(var k=0;k<EU_LEVELS[i].lessons[j].words.length;k++)all.push(EU_LEVELS[i].lessons[j].words[k]);var sh=[];for(var q=0;q<all.length;q++){var r=Math.floor(Math.random()*all.length);if(q===all.length)continue;all[q]=[all[r],all[r]];all.splice(r,1);}var ct=Math.min(10,sh.length),qs=[];for(var q=0;q<ct;q++){var w=sh[q],rv=Math.random()>0.5,qu,co;if(rv){qu='¿Cómo se dice "'+w.es+'" en inglés?';co=w.en;}else{qu='¿Qué significa "'+w.en+'"?';co=w.es;}var ot=all.filter(function(x){return rv?(x.en!==w.en):(x.es!==w.es);});ot=sh.slice(0,3);var wo=[];for(var o=0;o<ot.length;o++)wo.push(rv?ot[o].en:ot[o].es);qs.push({question:qu,correct:co,options:sh([co].concat(wo)),phonetic:w.ph});}return qs;}
+
+function euQI(){euQuizState={questions:[],current:0,score:0,answered:false};var t=GTP(),aw=0;for(var i=0;i<EU_LEVELS.length;i++)for(var j=0;j<EU_LEVELS[i].lessons.length;j++)aw+=EU_LEVELS[i].lessons[j].words.length;var qc=Math.min(10,aw),b=SQB();document.getElementById('eu-qc').innerHTML='<div class="eu-qh"><span class="eu-qcn"></span><span class="eu-qs"></span></div><div class="eu-qb"><div class="eu-qbf" style="width:0%"></div></div><div class="eu-qo"><span class="eu-qi"></span></div></div><div style="display:flex;gap:16px;justify-content:center;margin:24px 0;flex-wrap:wrap"><div class="eu-qs"><div class="eu-qn">'+qc+' preguntas</div><div class="eu-ql">'+t.done+'/'+t.total+'</div>'+(b>0?'<div class="eu-qs"><div class="eu-qn" style="color:var(--c4)">'+b+'/10</div><div class="eu-ql">mejor marca</div></div>':'')+'</div>'+(t.done===0?'<p style="color:var(--c4);font-size:13px;margin-bottom:16px">⚠️ Completa algunas lecciones primero</p>':'')+'<button class="eu-cta" style="margin-top:8px" onclick="euSQ()">🎮 Comenzar Quiz</button></div></div>';document.getElementById('eu-qc').innerHTML=html;}
+
+function euSQ(){euQuizState.questions=euGQ();euQuizState.current=0;euQuizState.score=0;euQuizState.answered=false;euSQH();}
+
+function euSQH(){euQuizState.answered=false;var q=euQuizState.questions[euQuizState.current],t=euQuizState.questions.length,n=euQuizState.current+1,p=Math.round((euQuizState.current/t)*100);var h='<div class="eu-qq"><span class="eu-qcn">Pregunta '+n+' de '+t+'</span><span class="eu-qs" id="eu-qs">'+euQuizState.score+'/'+euQuizState.current+'</span></div><div class="eu-qb"><div class="eu-qbf" style="width:'+p+'%"></div></div><div class="eu-qqn">'+q.question+'</div><div class="eu-qp">'+q.phonetic+'</div><div class="eu-qo">';for(var i=0;i<q.options.length;i++)h+='<button class="eu-qopt" onclick="euA('+i+')">'+q.options[i]+'</button>';h+='</div>';document.getElementById('eu-qc').innerHTML=h;}
+
+function euA(idx){if(euQuizState.answered)return;euQuizState.answered=true;var q=euQuizState.questions[euQuizState.current],o=document.querySelectorAll('.eu-qopt'),ic=q.options[idx]===q.correct;if(ic)euQuizState.score++;for(var i=0;i<o.length;i++){o[i].style.pointerEvents='none';if(q.options[i]===q.correct)o[i].classList.add('ok');else if(i===idx&&!ic)o[i].classList.add('no');else o[i].classList.add('dim');}var s=document.getElementById('eu-qs');if(s)s.textContent=euQuizState.score+'/'+(euQuizState.current+1);if(ic){try{var u=new SpeechSynthesisUtterance(q.correct);u.lang='en-US';u.rate=0.9;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}setTimeout(function(){euQuizState.current++;if(euQuizState.current<euQuizState.questions.length)euSQH();else euSQR();},1600);}
+
+function euSQR(){var t=euQuizState.questions.length,s=euQuizState.score,p=Math.round((s/t)*100),m,e;if(p>=90){m='¡Excelente!';e='🏆';}else if(p>=70){m='¡Muy bien!';e='⭐';}else if(p>=50){m='¡Buen intento!';e='👍';}else{m='¡Sigue practicando!';e='💪';}euSQB(s);document.getElementById('eu-qc').innerHTML='<div class="eu-qh"><span class="eu-qcn"></span><span class="eu-qs"></span></div><div class="eu-qo"><span class="eu-qi"></span></div><div class="eu-qqn"><span style="font-size:64px;font-weight:900;font-family:Syne,sans-serif;color:#fff;margin:16px 0">'+s+'/'+t+'</span><p style="color:var(--muted);margin-bottom:4px">'+p+'% de aciertos</p><div class="eu-qb" style="max-width:300px;margin:16px auto"><div class="eu-qbf" style="width:'+p+'%;background:'+(p>=70?'var(--c1)':'var(--c2)')+'"></div></div></div><div class="eu-qa"><button class="eu-cta" style="padding:14px 32px;font-size:14px" onclick="euQI()">🔄 Reintentar</button><button class="eu-bb" onclick="euShow(\'home\',document.querySelectorAll(\'.eu-tab\')[0])">🏠 Inicio</button></div></div></div>';}
+
+function euST(){var t=GTP();document.getElementById('eu-tc').innerHTML='<div class="eu-tsh"><span class="eu-tb" style="font-size:110px;display:block;margin-bottom:14px;filter:drop-shadow(0 12px 40px rgba(251,191,36,0.5))"'+(t.done?'':'style="filter:drop-shadow(0 12px 40px rgba(255,255,255,0.1);opacity:0.4"')+'"></span><h2 style="font-family:Syne,sans-serif;font-size:2rem;font-weight:900;color:#fff;letter-spacing:-1px;margin-bottom:5px">'+(t.done?'¡Felicidades, '+euUN+'!':'¡Hola '+euUN+',tu progreso')+'</h2><div class="eu-tn" style="color:'+(t.done?'var(--c4)':'var(--muted)')+';font-size:16px;font-weight:700;margin-bottom:24px">'+(t.done?'Has ganado la copa EnglishUp':'Completa los 12 niveles para ganar la copa')+'</div><div class="eu-tbw"><div class="eu-tbl"><div class="eu-tbl"><span style="color:var(--c1)">'+t.done+'/'+t.total+'</span><div class="eu-tsl">Lecciones</div></div><div class="eu-tbl"><span style="color:var(--c4)">'+t.total+'</span><div class="eu-tsl">Palabras</div></div><div class="eu-tbl"><span style="color:'+(t.done?'var(--c5)':'var(--muted)')+'">'+(t.done?'¡Sí!':'No')+'</span><div class="eu-tsl">Copa ganada</div></div></div></div><div class="eu-tbw"><div class="eu-tbl"><div class="eu-tbl"><span style="color:var(--c4)">'+t.done+'/'+t.total+'</span><div class="eu-tsl">Mejor Quiz</div></div><div class="eu-tbl"><span style="color:var(--muted)">NOV. TOTAL: '+GSW()+'</span><div class="eu-tsl">Palabras descubiertas</div></div></div></div><div class="eu-qa"><button class="eu-cta" style="padding:14px 32px;font-size:14px" onclick="euShow(\'levels\',document.querySelectorAll(\'.eu-tab\')[1])">📚 Ir a Niveles</button><button class="eu-bb" onclick="euShow(\'home\',document.querySelectorAll(\'.eu-tab\')[0])">🏠 Inicio</button></div></div></div>';document.getElementById('eu-tc').innerHTML=h;setTimeout(function(){var f=document.getElementById('eu-tf');if(f)f.style.width=p+'%';euSS('eu-sk-t');if(t.done)euLCF();},200);}
+
+function euLCF(){var c=document.getElementById('eu-confetti');if(!c)return;var cl=['#00f5d4','#ff6b9d','#a78bfa','#fbbf24','#22c55e','#ef4444','#06b6d4','#eab308','#ec4899','#14b8a6'];for(var i=0;i<80;i++){var p=document.createElement('div');p.className='eu-cf';p.style.left=Math.random()*100+'%';p.style.top=Math.random()*100+'%';p.style.width=(Math.random()*8+6)+'px';p.style.height=(Math.random()*8+6)+'px';p.style.background=cl[Math.floor(Math.random()*cl.length)];p.style.borderRadius=Math.random()>0.5?'50%':'4px';p.style.animationDuration=(Math.random()*2+2)+'s';p.style.animationDelay=(Math.random()*2)+'s';p.style.pointerEvents='none';c.appendChild(p);}setTimeout(function(){c.innerHTML='';},5000);};}
+
+document.getElementById('eu-ni').addEventListener('input',function(){document.getElementById('eu-nb').classList[this.value.trim().length>=2?'add':'remove']('ready');});
+document.getElementById('eu-ni').addEventListener('keydown',function(e){if(e.key==='Enter'&&this.value.trim().length>=2)euStartApp();});
+function euStartApp(){var n=document.getElementById('eu-ni').value.trim();if(n.length<2)return;euUN=n;SD({name:n,progress:GD().progress||{},quizBest:GD().quizBest||0,sims:GD().sims||{}});var w=document.getElementById('eu-w');w.style.transition='opacity .4s,transform .4s';w.style.opacity='0';w.style.transform='scale(1.1)';setTimeout(function(){w.style.display='none';},400);euUH();euRL();euRS();euToast('¡Hola '+euUN+'! 🎉');}
+(function(){var d=GD();if(d.name){euUN=d.name;euQB=d.quizBest||0;document.getElementById('eu-welcome').style.display='none';euUH();euRL();euRS();}})();
+document.getElementById('eu-wb').onclick=function(){euRD();euShow('ld');};
+document.getElementById('eu-sp-b').onclick=function(){euRS();euShow('sims',document.querySelectorAll('.eu-tab')[2]);};
+</script>
